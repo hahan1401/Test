@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f5, #141917);
+  --text: light-dark(#17211d, #e6ece9);
+  --muted: light-dark(#54625c, #9aa9a2);
+  --line: light-dark(#cfd8d3, #33403a);
+  --accent: light-dark(#0b6b4f, #57c79f);
+  --on-accent: light-dark(#fff, #0c1f18);
+  --stop: light-dark(#a8321f, #f08a76);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+
+button {
+  font: inherit; padding: .5rem 1rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: inherit;
+}
+button:hover { border-color: currentColor; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.primary.sharing { background: transparent; border-color: var(--stop); color: var(--stop); }
+
+#home { max-width: 34rem; margin: 0 auto; padding: 22vh 1.5rem 2rem; }
+#home h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+#home p { color: var(--muted); font-size: 1.1rem; margin: 1rem 0 2rem; }
+
+#room { min-height: 100vh; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+header { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#error { margin: 0; color: var(--stop); }
+
+.screens { flex: 1; display: grid; grid-template-columns: 3fr 1fr; gap: 1rem; align-items: start; }
+figure { margin: 0; min-width: 0; }
+figcaption { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; color: var(--muted); }
+figcaption button { padding: .2rem .7rem; }
+.frame { position: relative; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.frame p { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--muted); }
+video { width: 100%; height: 100%; object-fit: contain; display: none; background: #000; }
+.live video { display: block; }
+.live .frame p { display: none; }
+@media (max-width: 760px) { .screens { grid-template-columns: 1fr; } }
+ 

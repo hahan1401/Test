@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share Screen</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="home" hidden>
+    <h1>See each other's screens</h1>
+    <p>Create a private room and send the link to one other person. Either of you can share, or both at once.</p>
+    <button id="create" class="primary">Create a room</button>
+  </main>
+ 
+  <div id="room" hidden>
+    <header>
+      <span id="status" role="status">Connecting…</span>
+      <div class="actions">
+        <button id="copy">Copy invite link</button>
+        <button id="share" class="primary">Share my screen</button>
+      </div>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <section class="screens">
+      <figure id="remote">
+        <figcaption>
+          <span>Their screen</span>
+          <span>
+            <button id="sound" hidden>Turn on sound</button>
+            <button id="fullscreen" hidden>Full screen</button>
+          </span>
+        </figcaption>
+        <div class="frame"><video autoplay playsinline></video><p>They aren't sharing yet</p></div>
+      </figure>
+      <figure id="local">
+        <figcaption><span>Your screen</span></figcaption>
+        <div class="frame"><video autoplay playsinline muted></video><p>You aren't sharing</p></div>
+      </figure>
+    </section>
+  </div>
+</body>
+</html>

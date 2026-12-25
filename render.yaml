@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: share-screen
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    # Rooms live in memory, so this must stay at one instance.
+    numInstances: 1
+    # If strict networks block direct connections, add TURN_URL, TURN_USERNAME
+    # and TURN_CREDENTIAL in the Render dashboard (Environment tab).
+
+ 
